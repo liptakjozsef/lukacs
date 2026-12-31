@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hu" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boldog Új Évet, Túravezető! 🛶🐗</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0d2b45 0%, #1d4e89 55%, #0077b6 100%);
+      color: #f0f8ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 40px 18px 120px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #ffd166;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+    .card {
+      background: rgba(13, 43, 69, 0.65);
+      border: 1px solid rgba(144, 224, 239, 0.35);
+      border-radius: 18px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .greeting {
+      font-size: 1.12rem;
+      line-height: 1.75;
+      color: #e0fbfc;
+      margin-bottom: 20px;
+    }
+    .highlight {
+      color: #ffd166;
+      font-weight: bold;
+    }
+    /* Két kép egymás mellett egyforma magassággal */
+    .photo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0 20px;
+    }
+    .photo-row img {
+      width: 48%;
+      max-width: 240px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 209, 102, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .footer-note {
+      font-size: 1.1rem;
+      color: #ffd166;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    /* Hullámzó Duna alul */
+    .river {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 65px;
+      background: rgba(144, 224, 239, 0.18);
+      border-radius: 45% 45% 0 0;
+      animation: flow 6s linear infinite;
+      z-index: 4;
+      pointer-events: none;
+    }
+    @keyframes flow {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-25%); }
+      100% { transform: translateX(0); }
+    }
+    .falling-item {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+    }
+    #paddleBtn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      background: linear-gradient(45deg, #ffd166, #f4a261);
+      color: #0d2b45;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+    }
+    #paddleBtn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🛶 Boldog Új Évet, Főnök! 🥂</h1>
+
+    <div class="card">
+      <p class="greeting">
+        Köszönöm a felejthetetlen <span class="highlight">Komárom–Paks</span> kenutúrát – életem első vízi kalandját, 
+        ahol te adtad a tempót, én pedig becsülettel igyekeztem! 😄<br><br>
+        A vadkemping és a hajnali, úriemberekhez méltó találkozás a röfögő vaddisznó süldővel örök emlék marad. 
+        Kívánok <span class="highlight">2027-re</span> is sok békés evezést, jó vizet és hasonlóan vidám kalandokat!
+      </p>
+
+      <!-- Két kép egymás mellett: suldo.jpg és veroce.jpg -->
+      <div class="photo-row">
+        <img src="suldo.jpg" alt="Vaddisznó süldő">
+        <img src="veroce.jpg" alt="Verőce">
+      </div>
+
+      <p class="footer-note">
+        Jó vizet és boldog új esztendőt kívánok! 🏕️✨
+      </p>
+    </div>
+  </div>
+
+  <div class="river"></div>
+  <button id="paddleBtn">Evezőcsapás az új évre! 🛶</button>
+
+  <script>
+    // 1. Hulló dunai és kempinges ikonok
+    const icons = ["🛶", "🐗", "🏕️", "💧", "✨", "🥂"];
+    function spawnItem(burst = false) {
+      const el = document.createElement("div");
+      el.className = "falling-item";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (16 + Math.random() * 16) + "px";
+      document.body.appendChild(el);
+
+      const duration = burst ? (3500 + Math.random() * 2000) : (5500 + Math.random() * 4000);
+      const start = Date.now();
+      function animate() {
+        const p = (Date.now() - start) / duration;
+        el.style.top = (-40 + p * (window.innerHeight + 80)) + "px";
+        el.style.transform = `translateX(${Math.sin(p * 4) * 20}px)`;
+        if (p < 1) requestAnimationFrame(animate);
+        else el.remove();
+      }
+      animate();
+    }
+    setInterval(() => spawnItem(false), 450);
+
+    // 2. Lágy vízcsobbanás hang gombnyomásra
+    function playSplashSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = ctx.sampleRate * 0.6;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.15));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(600, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.6);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.35, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    document.getElementById("paddleBtn").addEventListener("click", () => {
+      playSplashSound();
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => spawnItem(true), i * 80);
+      }
+    });
+  </script>
+</body>
+</html>
